@@ -1,762 +1,501 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Математика с Полиной</title>
-    <link rel="icon" type="image/png" href="images/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #F1EBE9;
-            color: #000000;
-            min-height: 100vh;
-            padding-top: 70px;
-        }
-
-        /* ===== ШАПКА С БУРГЕРОМ ===== */
-        .navbar {
-            background: #ffffff;
-            padding: 0.6rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-            border-bottom: 3px solid #FBC5D9;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            min-height: 60px;
-        }
-
-        .nav-left {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .nav-avatar {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #FBC5D9;
-            box-shadow: 0 4px 12px rgba(141,11,13,0.15);
-            transition: transform 0.2s;
-        }
-        .nav-avatar:hover { transform: scale(1.05); }
-
-        .nav-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.7rem;
-            font-weight: 700;
-            color: #8D0B0D;
-            letter-spacing: -0.02em;
-        }
-        .nav-title span { font-weight: 400; color: #555; }
-
-        /* ===== БУРГЕР ===== */
-        .burger-btn {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.8rem;
-            color: #8D0B0D;
-            cursor: pointer;
-            padding: 0.3rem;
-            transition: 0.3s;
-        }
-        .burger-btn:hover {
-            transform: scale(1.1);
-        }
-
-        .nav-menu {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-        .nav-menu a {
-            text-decoration: none;
-            color: #000000;
-            font-weight: 600;
-            font-size: 1rem;
-            padding: 0.5rem 0.2rem;
-            border-bottom: 3px solid transparent;
-            transition: 0.25s;
-        }
-        .nav-menu a:hover,
-        .nav-menu a.active {
-            border-bottom-color: #8D0B0D;
-            color: #8D0B0D;
-        }
-        .nav-menu a i { margin-right: 6px; }
-
-        /* ===== АДМИН ===== */
-        .admin-controls {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-        }
-        .admin-btn {
-            background: #8D0B0D;
-            color: #FFFFFF;
-            border: none;
-            padding: 0.4rem 1.2rem;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: 0.25s;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-        .admin-btn:hover {
-            transform: scale(1.05);
-            opacity: 0.9;
-        }
-        .admin-btn.logout {
-            background: #555;
-        }
-        .admin-btn.logout:hover { background: #333; }
-        .admin-status {
-            font-size: 0.75rem;
-            color: #27ae60;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-
-        /* ===== ГЛАВНЫЙ БАННЕР ===== */
-        .hero {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 2rem 4rem 2rem 4rem;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .hero-content {
-            flex: 1;
-            min-width: 280px;
-        }
-
-        .hero-content h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            font-weight: 700;
-            line-height: 1.15;
-            color: #8D0B0D;
-        }
-
-        .hero-content h1 .highlight {
-            background: #FBC5D9;
-            padding: 0 11px;
-            border-radius: 40px;
-            display: inline-block;
-        }
-
-        .hero-content p {
-            font-size: 1.2rem;
-            color: #333;
-            margin: 1.2rem 0 1.8rem;
-            max-width: 480px;
-            line-height: 1.6;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary {
-            background: #8D0B0D;
-            color: #FFFFFF;
-            border: none;
-            padding: 0.9rem 2.2rem;
-            border-radius: 60px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            transition: 0.25s;
-            box-shadow: 0 8px 20px rgba(141,11,13,0.25);
-        }
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 28px rgba(141,11,13,0.35);
-        }
-
-        .btn-secondary {
-            background: #FBC5D9;
-            color: #000000;
-            border: none;
-            padding: 0.9rem 2rem;
-            border-radius: 60px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            transition: 0.25s;
-        }
-        .btn-secondary:hover {
-            background: #f5b2cc;
-            transform: translateY(-3px);
-        }
-
-        .admin-only {
-            display: none !important;
-        }
-        .admin-only.show {
-            display: inline-flex !important;
-        }
-
-        .hero-photo {
-            flex: 0 0 340px;
-            text-align: center;
-        }
-        .hero-photo img {
-            width: 100%;
-            max-width: 340px;
-            height: 380px;
-            object-fit: cover;
-            border-radius: 24px;
-            border: 4px solid #FBC5D9;
-            box-shadow: 0 20px 40px rgba(141,11,13,0.15);
-            transition: transform 0.3s;
-        }
-        .hero-photo img:hover { transform: scale(1.02); }
-
-        .hero-info {
-            flex: 1;
-            min-width: 280px;
-        }
-        .hero-info .info-card {
-            background: #ffffff;
-            border-radius: 24px;
-            padding: 2rem 2.2rem;
-            box-shadow: 0 8px 0 #d0c8c4, 0 12px 28px rgba(0,0,0,0.06);
-            border: 1px solid #e8e0dc;
-        }
-        .hero-info .info-card .greeting {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: #8D0B0D;
-            margin-bottom: 0.8rem;
-        }
-        .hero-info .info-card .greeting span {
-            color: #555;
-            font-weight: 400;
-        }
-        .hero-info .info-card .bio {
-            font-size: 1rem;
-            line-height: 1.8;
-            color: #333;
-            margin-bottom: 1.2rem;
-        }
-        .hero-info .info-card .bio .heart { color: #8D0B0D; }
-        .hero-info .info-card .features {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-        .hero-info .info-card .features .feature-item {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            font-weight: 500;
-            color: #333;
-            padding: 0.4rem 0;
-            border-bottom: 1px dashed #f0ecea;
-        }
-        .hero-info .info-card .features .feature-item i {
-            color: #8D0B0D;
-            font-size: 1.1rem;
-            width: 24px;
-            text-align: center;
-        }
-        .hero-info .info-card .features .feature-item:last-child { border-bottom: none; }
-
-        /* ===== ЛИСТЫ БУМАГИ ===== */
-        .paper-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            padding: 2rem 4rem 3rem;
-            justify-content: center;
-        }
-        .paper-item {
-            background: #ffffff;
-            padding: 1.8rem 2rem;
-            border-radius: 24px 24px 24px 4px;
-            box-shadow: 0 8px 0 #d0c8c4, 0 12px 28px rgba(0,0,0,0.06);
-            border: 1px solid #e8e0dc;
-            flex: 1;
-            min-width: 200px;
-            max-width: 280px;
-            transition: 0.3s;
-            position: relative;
-        }
-        .paper-item::before {
-            content: '';
-            position: absolute;
-            top: 6px;
-            left: 6px;
-            right: -4px;
-            bottom: -4px;
-            background: #FBC5D9;
-            border-radius: 24px 24px 24px 4px;
-            z-index: -1;
-            opacity: 0.3;
-        }
-        .paper-item:hover { transform: translateY(-6px); }
-        .paper-item h4 {
-            font-size: 1.1rem;
-            color: #8D0B0D;
-            margin-bottom: 0.4rem;
-        }
-        .paper-item p {
-            font-size: 0.9rem;
-            color: #444;
-            line-height: 1.5;
-        }
-        .paper-item .emoji-big {
-            font-size: 2.2rem;
-            display: block;
-            margin-bottom: 0.4rem;
-        }
-
-        /* ===== МОДАЛЬНОЕ ОКНО ===== */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-        .modal-overlay.show { display: flex; }
-        .modal-box {
-            background: #ffffff;
-            border-radius: 32px;
-            padding: 2.5rem;
-            max-width: 400px;
-            width: 90%;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            text-align: center;
-        }
-        .modal-box h2 {
-            font-family: 'Playfair Display', serif;
-            color: #8D0B0D;
-            margin-bottom: 0.5rem;
-        }
-        .modal-box p { color: #666; margin-bottom: 1.5rem; }
-        .modal-box input {
-            width: 100%;
-            padding: 0.8rem 1rem;
-            border-radius: 16px;
-            border: 2px solid #e0d8d4;
-            font-size: 1rem;
-            font-family: 'Inter', sans-serif;
-            margin-bottom: 1rem;
-        }
-        .modal-box input:focus { outline: none; border-color: #8D0B0D; }
-        .modal-box .modal-actions {
-            display: flex;
-            gap: 0.8rem;
-            justify-content: center;
-        }
-        .modal-box .modal-actions button {
-            padding: 0.6rem 1.8rem;
-            border-radius: 40px;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .modal-box .modal-actions .btn-confirm {
-            background: #8D0B0D;
-            color: #fff;
-        }
-        .modal-box .modal-actions .btn-confirm:hover { background: #a93226; }
-        .modal-box .modal-actions .btn-cancel {
-            background: #e0d8d4;
-            color: #333;
-        }
-        .modal-box .error-msg {
-            color: #c0392b;
-            font-size: 0.85rem;
-            margin-bottom: 0.8rem;
-            display: none;
-        }
-        .modal-box .error-msg.show { display: block; }
-
-        .footer {
-            text-align: center;
-            padding: 2rem;
-            color: #666;
-            font-size: 0.85rem;
-            border-top: 2px solid #FBC5D9;
-            margin-top: 1rem;
-            background: rgba(255,255,255,0.5);
-        }
-
-        /* ===== АДАПТИВ ===== */
-        @media (max-width: 768px) {
-            body {
-                padding-top: 55px;
-            }
-            .navbar {
-                padding: 0.4rem 1rem;
-                min-height: 50px;
-            }
-            .nav-avatar {
-                width: 36px;
-                height: 36px;
-            }
-            .nav-title {
-                font-size: 1.1rem;
-            }
-            .nav-title span {
-                display: none;
-            }
-
-            .burger-btn {
-                display: block;
-            }
-
-            .nav-menu {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: #ffffff;
-                flex-direction: column;
-                padding: 1rem;
-                gap: 0.5rem;
-                border-bottom: 3px solid #FBC5D9;
-                box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-            }
-            .nav-menu.open {
-                display: flex;
-            }
-            .nav-menu a {
-                font-size: 0.9rem;
-                padding: 0.5rem 0;
-                width: 100%;
-                text-align: center;
-                border-bottom: 1px solid #f0ecea;
-            }
-            .nav-menu a:last-child {
-                border-bottom: none;
-            }
-
-            .admin-controls {
-                gap: 0.4rem;
-            }
-            .admin-controls .admin-btn {
-                font-size: 0.65rem;
-                padding: 0.2rem 0.6rem;
-            }
-            .admin-status {
-                font-size: 0.6rem;
-            }
-
-            .hero {
-                padding: 1.5rem;
-                flex-direction: column;
-                text-align: center;
-                gap: 1.5rem;
-            }
-            .hero-content h1 {
-                font-size: 2rem;
-            }
-            .hero-content p {
-                max-width: 100%;
-            }
-            .hero-buttons {
-                justify-content: center;
-            }
-            .hero-photo {
-                flex: 0 0 auto;
-                width: 100%;
-                max-width: 260px;
-                margin: 0 auto;
-            }
-            .hero-photo img {
-                height: 260px;
-            }
-            .hero-info {
-                text-align: left;
-            }
-            .paper-stack {
-                padding: 1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            body {
-                padding-top: 48px;
-            }
-            .nav-title {
-                font-size: 0.9rem;
-            }
-            .nav-avatar {
-                width: 30px;
-                height: 30px;
-            }
-            .burger-btn {
-                font-size: 1.5rem;
-            }
-            .hero-photo img {
-                height: 200px;
-            }
-            .hero-info .info-card {
-                padding: 1rem;
-            }
-            .hero-info .info-card .greeting {
-                font-size: 1.2rem;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf8">
+  <meta name="description" content="Полина — репетитор по математике для 5–9 классов. Повышение успеваемости и подготовка к ОГЭ.">
+  <title>Полина — твой проводник в мир математики</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-    <!-- ===== ШАПКА С БУРГЕР-МЕНЮ ===== -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-left">
-            <img src="images/avatar.png" alt="Полина" class="nav-avatar" />
-            <span class="nav-title">Математика <span>с Полиной</span></span>
-        </div>
-
-        <button class="burger-btn" id="burgerBtn" onclick="toggleMenu()">
-            <i class="fas fa-bars"></i>
-        </button>
-
-        <div class="nav-menu" id="navMenu">
-            <a href="index.html" class="active"><i class="fas fa-home"></i> Главная</a>
-            <a href="tests.html"><i class="fas fa-tasks"></i> Тесты</a>
-            <a href="materials.html"><i class="fas fa-folder-open"></i> Материалы</a>
-            <a href="tutoring.html"><i class="fas fa-chalkboard-teacher"></i> Репетиторство</a>
-            <a href="contacts.html"><i class="fas fa-envelope"></i> Контакты</a>
-        </div>
-
-        <div class="admin-controls">
-            <span class="admin-status" id="adminStatus" style="display:none;">
-                <i class="fas fa-circle" style="color:#27ae60;"></i> Админ
-            </span>
-            <button class="admin-btn" id="adminLoginBtn" onclick="showLoginModal()">
-                <i class="fas fa-user-shield"></i> Вход
-            </button>
-            <button class="admin-btn logout" id="adminLogoutBtn" style="display:none;" onclick="logoutAdmin()">
-                <i class="fas fa-sign-out-alt"></i> Выйти
-            </button>
-        </div>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Математика с Полиной"><span class="brand-avatar"><img src="images/polina-brand-avatar.webp" alt=""></span><span class="brand-text">Математика с <b>Полиной</b></span></a>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#about">Обо мне</a><a href="#lessons">Уроки</a><a href="#materials">Материалы</a><a href="#results">Результаты</a>
+      <a href="#reviews">Отзывы</a><a href="#prices">Цены</a><a href="#faq">Вопросы</a>
     </nav>
+    <a class="header-cta" href="https://vk.me/polina.sviderskaya" target="_blank" rel="noopener">Бесплатное занятие <span>↗</span></a>
+  </header>
 
-    <!-- ===== МОДАЛЬНОЕ ОКНО ===== -->
-    <div class="modal-overlay" id="loginModal">
-        <div class="modal-box">
-            <h2><i class="fas fa-user-shield" style="color:#8D0B0D;"></i> Вход для учителя</h2>
-            <p>Введите пароль для доступа к созданию тестов</p>
-            <div class="error-msg" id="loginError">❌ Неверный пароль. Попробуйте ещё раз.</div>
-            <input type="password" id="passwordInput" placeholder="Введите пароль..." onkeydown="if(event.key==='Enter') checkPassword()" />
-            <div class="modal-actions">
-                <button class="btn-confirm" onclick="checkPassword()">Войти</button>
-                <button class="btn-cancel" onclick="closeLoginModal()">Отмена</button>
-            </div>
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-doodle doodle-star" aria-hidden="true">✳</div>
+      <div class="hero-doodle doodle-heart" aria-hidden="true">♡</div>
+      <div class="hero-copy reveal">
+        <div class="tape-label">ПУТЬ К ВЫСОКИМ БАЛЛАМ</div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> МАТЕМАТИКА МОЖЕТ БЫТЬ ПОНЯТНОЙ</p>
+        <h1>ТВОЙ<br>ПРОВОДНИК</h1>
+        <div class="hero-subtitle">В МИР <em>МАТЕМАТИКИ</em><span class="scribble-heart">♡</span></div>
+        <p class="hero-description">Помогаю разобраться в математике, поверить в свои силы и уверенно идти к результату.</p>
+        <div class="hero-actions">
+          <a class="button button-red" href="https://vk.me/polina.sviderskaya" target="_blank" rel="noopener">Бесплатное занятие <span>↗</span></a>
+          <a class="text-link" href="#about">Познакомиться со мной <span>↓</span></a>
         </div>
-    </div>
-
-    <!-- ===== ГЛАВНЫЙ БАННЕР ===== -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>
-                ТВОЙ ПРОВОДНИК <br />
-                <span class="highlight">В МИР МАТЕМАТИКИ</span> ❤️
-            </h1>
-            <p>
-                Помогаю ученикам полюбить математику, понимать, а не зубрить.
-                ОГЭ на 4 и 5 — реально!
-            </p>
-            <div class="hero-buttons">
-                <a href="contacts.html" class="btn-primary">
-                <i class="fas fa-gift"></i> Бесплатное занятие
-                </a>
-                <a href="create-test.html" class="btn-secondary admin-only" id="createTestBtn">
-                    <i class="fas fa-pen-fancy"></i> Создать тест
-                </a>
-            </div>
+        <div class="hero-stickers">
+          <div class="note note-check"><span class="note-icon">✓</span><span>ПОВЫШЕНИЕ<br><b>УСПЕВАЕМОСТИ</b></span></div>
+          <div class="note note-target"><span class="note-icon">◎</span><span>ПОДГОТОВКА<br><b>К ОГЭ</b></span></div>
         </div>
-
-        <div class="hero-photo">
-            <img src="images/polina.jpg.jpeg" alt="Полина — репетитор по математике" />
+      </div>
+      <div class="hero-portrait reveal">
+        <div class="portrait-paper">
+          <span class="paper-clip" aria-hidden="true"></span>
+          <img src="images/polina-hero-selfie.webp" alt="Полина — репетитор по математике">
+          <span class="portrait-caption">это я! <span>♡</span></span>
         </div>
-
-        <div class="hero-info">
-            <div class="info-card">
-                <div class="greeting">
-                    Привет! Я — Полина, <br /><span>репетитор по математике</span> 🤍
-                </div>
-                <div class="bio">
-                    рассказываю о математике красиво, с изюминкой помогаю ученикам влюбиться в математику и обрести мотивацию к ее изучению<br />
-                    а еще, поддерживаю и верю в каждого <span class="heart">🐚🤍</span>
-                </div>
-                <div class="features">
-                    <div class="feature-item">
-                        <i class="fas fa-check-circle"></i> Индивидуальный подход
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-check-circle"></i> Практика без стресса
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-check-circle"></i> Уверенность на экзамене
-                    </div>
-                </div>
-            </div>
-        </div>
+        <div class="side-note"><span>разбираем</span><span>практикуем</span><span>понимаем</span><b>и получаем результат!</b></div>
+        <span class="tiny-star">✦</span>
+      </div>
+      <div class="hero-bottom-note">5–9 КЛАССЫ <span>✳</span> ОГЭ <span>✳</span> ОНЛАЙН-ЗАНЯТИЯ</div>
     </section>
 
-    <!-- ===== ЛИСТЫ БУМАГИ ===== -->
-    <div class="paper-stack">
-        <div class="paper-item">
-            <span class="emoji-big">📐</span>
-            <h4>Понятное объяснение</h4>
-            <p>Разбираем сложные темы простым языком, с примерами из жизни.</p>
+    <section class="intro-strip">
+      <div class="marquee-track"><span>МЕНЬШЕ СТРАХА — БОЛЬШЕ ПОНИМАНИЯ</span><i>✳</i><span>МАТЕМАТИКА ПО ПОЛОЧКАМ</span><i>✳</i><span>ШАГ ЗА ШАГОМ К РЕЗУЛЬТАТУ</span><i>✳</i><span>МЕНЬШЕ СТРАХА — БОЛЬШЕ ПОНИМАНИЯ</span><i>✳</i></div>
+    </section>
+
+    <section class="section section-about section-shell" id="about"><span class="math-watermark formula-about" aria-hidden="true">a² + b² = c²</span>
+      <div class="section-kicker">01 / ДАВАЙТЕ ЗНАКОМИТЬСЯ</div>
+      <div class="about-layout">
+        <div class="about-photo-wrap reveal">
+          <div class="about-photo-frame"><img src="images/polina-graduation.webp" alt="Полина с дипломами об окончании университета"></div>
+          <span class="photo-tape"></span><span class="photo-sticker">ваш проводник<br>в математике</span>
+          <span class="hand-note">без зубрёжки! ↗</span>
         </div>
-        <div class="paper-item">
-            <span class="emoji-big">🧠</span>
-            <h4>Логика и мышление</h4>
-            <p>Учимся рассуждать, а не просто запоминать формулы.</p>
+        <div class="about-copy reveal">
+          <h2>ПРИВЕТ!<br>Я <span>ПОЛИНА.</span></h2>
+          <p class="lead">Репетитор по математике для учеников 5–9 классов.</p>
+          <p>Рассказываю о математике красиво и с изюминкой, помогаю ученикам влюбиться в предмет и обрести мотивацию к его изучению. А ещё — поддерживаю и верю в каждого 🐚🤍.</p>
+          <p>Мне 24 года. Окончила Красноярский государственный педагогический университет им. В. П. Астафьева (КГПУ) по направлению «Математика и информатика». С 2022 года занимаюсь только преподаванием: готовлю к ОГЭ и помогаю подтянуть успеваемость в средних классах.</p>
+          <ul class="about-facts">
+            <li>Окончила университет с красным дипломом.</li>
+            <li>Понимаю основы педагогики, а не только решение задач.</li>
+            <li>Создаю авторские материалы и интерактивные игры для подготовки к ОГЭ.</li>
+            <li>Слежу за всеми нововведениями ОГЭ.</li>
+          </ul>
+          <div class="paper-quote">«Моя задача — не просто показать решение, а научить тебя самостоятельно находить путь к ответу».</div>
+          <a class="text-link" href="#lessons">Как проходят занятия <span>→</span></a>
         </div>
-        <div class="paper-item">
-            <span class="emoji-big">🏆</span>
-            <h4>Прекрасный результат</h4>
-            <p>Мои ученики сдают ОГЭ, пишут ВПР на 4 и 5.</p>
+      </div>
+      <div class="margin-doodle">x² + y² = ?</div>
+    </section>
+
+    <section class="section section-lessons" id="lessons"><span class="math-watermark formula-lessons" aria-hidden="true">√(x² + y²)</span>
+      <div class="section-shell">
+        <div class="section-kicker">02 / ВЫБИРАЕМ МАРШРУТ</div>
+        <div class="section-heading"><h2>УРОКИ, КОТОРЫЕ<br><span>ПРИНОСЯТ РЕЗУЛЬТАТ</span></h2><p>Подбираем темп и формат под цель ученика — от уверенной школьной базы до экзамена.</p></div>
+        <div class="lesson-grid">
+          <article class="lesson-card card-tilt reveal"><span class="card-number">01</span><div class="lesson-symbol">＋</div><h3>ПОВЫШЕНИЕ<br>УСПЕВАЕМОСТИ</h3><p>Разбираем пробелы, закрепляем темы и возвращаем уверенность на уроках математики.</p><span class="card-bottom">5–9 КЛАССЫ ↗</span></article>
+          <article class="lesson-card lesson-card-red card-tilt reveal"><span class="card-number">02</span><div class="lesson-symbol">√</div><h3>ПОДГОТОВКА<br>К ОГЭ</h3><p>Системная подготовка, практика заданий и понятная стратегия движения к желаемому баллу.</p><span class="card-bottom">ОГЭ НА 4 И 5 ↗</span></article>
+          <article class="lesson-card card-tilt reveal"><span class="card-number">03</span><div class="lesson-symbol">∞</div><h3>ИНДИВИДУАЛЬНО<br>И В ГРУППЕ</h3><p>Выбираем комфортный формат: внимание к личному темпу или обучение вместе с другими.</p><span class="card-bottom">ОНЛАЙН ↗</span></article>
         </div>
-    </div>
+        <div class="how-it-works">
+          <div class="how-title">
+            <span class="hand-note">всё просто!</span>
+            <h3>КАК ПРОХОДИТ<br>ЗАНЯТИЕ?</h3>
+            <p>Пять понятных шагов — чтобы не просто получить ответ, а действительно разобраться в теме.</p>
+          </div>
+          <div class="how-content">
+            <div class="steps" aria-label="Этапы занятия">
+              <div class="step"><b>01</b><div><strong>Немного объясняю я</strong><span>Коротко, простыми словами и на понятных примерах.</span></div></div>
+              <div class="step"><b>02</b><div><strong>Решаем вместе</strong><span>Разбираемся в логике решения, а не заучиваем алгоритм.</span></div></div>
+              <div class="step"><b>03</b><div><strong>Пробуешь ты</strong><span>Решаешь самостоятельно и вслух объясняешь свои рассуждения.</span></div></div>
+              <div class="step"><b>04</b><div><strong>Обсуждаем ошибки</strong><span>Выясняем, почему так получилось и как действовать дальше.</span></div></div>
+              <div class="step"><b>05</b><div><strong>Закрепляем</strong><span>Сразу тренируемся на практике, пока тема свежа.</span></div></div>
+            </div>
+            <div class="lesson-examples" aria-label="Примеры материалов с уроков">
+              <figure class="lesson-example lesson-example-one">
+                <span class="example-label">ФРАГМЕНТ УРОКА</span>
+                <img src="images/lesson-example-1.webp" alt="Разбор геометрической задачи с чертежом и подробным решением">
+                <figcaption>Разбираем задачу шаг за шагом</figcaption>
+              </figure>
+              <figure class="lesson-example lesson-example-two">
+                <span class="example-label">МОИ МАТЕРИАЛЫ</span>
+                <img src="images/lesson-example-2.webp" alt="Пример онлайн-урока: задания, теория и интерактивные материалы">
+                <figcaption>Теория, практика и интерактивы</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="lesson-tools" aria-label="Инструменты и материалы занятия">
+            <div class="tool-chip"><span class="tool-icon">↗</span><div><strong>Яндекс Телемост</strong><span>Связь · 60 минут</span></div></div>
+            <div class="tool-chip"><span class="tool-icon">▤</span><div><strong>Pruffme</strong><span>Интерактивная онлайн-доска</span></div></div>
+            <div class="tool-chip"><span class="tool-icon">PDF</span><div><strong>PDF-файлы</strong><span>Материалы с урока</span></div></div>
+            <div class="tool-chip"><span class="tool-icon">▶</span><div><strong>Видеозапись</strong><span>Можно пересмотреть урок</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="footer">
-        &copy; 2026 Математика с Полиной · Сделано с ❤️ для учеников
-    </div>
+    <section class="section section-materials section-shell" id="materials"><span class="math-watermark formula-materials" aria-hidden="true">S = a · h</span>
+      <div class="section-kicker">03 / МОЯ МАСТЕРСКАЯ</div>
+      <div class="section-heading">
+        <h2>МОИ МАТЕРИАЛЫ<br><span>И ПОМОЩНИКИ</span></h2>
+        <p>Интерактивные задания, полезные материалы и наглядные подсказки для занятий и подготовки к ОГЭ.</p>
+      </div>
+      <div class="materials-library">
+        <a class="resource-card resource-card-link resource-interactive reveal"
+           href="https://view.genially.com/685ab6f8b2606d81418c3d6a" target="_blank" rel="noopener"
+           aria-label="Открыть интерактивы на Genially">
+          <div class="resource-image"><img src="images/interactive-examples.webp" alt="Пример интерактива по линейным уравнениям для 7 класса"></div>
+          <div class="resource-copy"><span class="resource-kicker">ИГРАЕМ И ТРЕНИРУЕМСЯ</span><h3>Интерактивы</h3><span class="resource-action">Открыть задания <b>↗</b></span></div>
+        </a>
+        <a class="resource-card resource-card-link resource-oge reveal"
+           href="https://view.genially.com/6a7718de67b5feb0dc831a87" target="_blank" rel="noopener"
+           aria-label="Открыть помощники для ОГЭ на Genially">
+          <div class="resource-image"><img src="images/oge-helper.webp" alt="Интерактивный помощник по заданию 6 ОГЭ"></div>
+          <div class="resource-copy"><span class="resource-kicker">ПОДГОТОВКА К ЭКЗАМЕНУ</span><h3>Помощники для ОГЭ</h3><span class="resource-action">Открыть помощники <b>↗</b></span></div>
+        </a>
+        <div class="resource-card resource-static reveal">
+          <div class="resource-image"><img src="images/worksheets-presentations.webp" alt="Пример рабочего листа по математике для подготовки к ОГЭ"></div>
+          <div class="resource-copy"><span class="resource-kicker">ДЛЯ УРОКОВ И ПОВТОРЕНИЯ</span><h3>Рабочие листы и презентации</h3><span class="resource-action">Авторские материалы</span></div>
+        </div>
+        <a class="resource-card resource-card-link resource-pinterest reveal"
+           href="https://ru.pinterest.com/PolliSviderskaya/" target="_blank" rel="noopener"
+           aria-label="Открыть помощники по математике в Pinterest">
+          <div class="resource-image"><img src="images/pinterest-helpers.webp" alt="Памятка по всем действиям с дробями"></div>
+          <div class="resource-copy"><span class="resource-kicker">ПАМЯТКИ И ПОДСКАЗКИ</span><h3>Помощники</h3><span class="resource-action">Смотреть в Pinterest <b>↗</b></span></div>
+        </a>
+      </div>
+    </section>
 
-    <script>
-        const ADMIN_PASSWORD = 'polina2026';
-        let isAdmin = false;
 
-        // ===== БУРГЕР-МЕНЮ =====
-        function toggleMenu() {
-            const menu = document.getElementById('navMenu');
-            const burger = document.getElementById('burgerBtn');
-            menu.classList.toggle('open');
-            if (menu.classList.contains('open')) {
-                burger.innerHTML = '<i class="fas fa-times"></i>';
-            } else {
-                burger.innerHTML = '<i class="fas fa-bars"></i>';
-            }
-        }
+    <section class="section section-results" id="results"><span class="math-watermark formula-results" aria-hidden="true">y = kx + b</span>
+      <div class="section-shell">
+        <div class="section-kicker">04 / НЕ ТОЛЬКО ОБЕЩАНИЯ — РЕАЛЬНАЯ РАБОТА</div>
+        <div class="section-heading">
+          <h2>ЧТО ПОЛУЧАЕТ<br><span>КАЖДЫЙ УЧЕНИК</span></h2>
+          <p>Всё необходимое для спокойной, понятной и последовательной работы — уже входит в занятия.</p>
+        </div>
+        <div class="section-ribbon ribbon-results" aria-label="Не боимся ошибок, видим прогресс, растём шаг за шагом">
+          <div class="section-ribbon-track">
+            <span>НЕ БОИМСЯ ОШИБОК</span><i>✳</i><span>ВИДИМ ПРОГРЕСС</span><i>✳</i><span>РАСТЁМ ШАГ ЗА ШАГОМ</span><i>✳</i>
+            <span>НЕ БОИМСЯ ОШИБОК</span><i>✳</i><span>ВИДИМ ПРОГРЕСС</span><i>✳</i><span>РАСТЁМ ШАГ ЗА ШАГОМ</span><i>✳</i>
+          </div>
+        </div>
 
-        // Закрываем меню при клике на ссылку
-        document.querySelectorAll('#navMenu a').forEach(link => {
-            link.addEventListener('click', function() {
-                document.getElementById('navMenu').classList.remove('open');
-                document.getElementById('burgerBtn').innerHTML = '<i class="fas fa-bars"></i>';
-            });
-        });
+        <div class="student-benefits">
+          <article class="benefit-card benefit-pink">
+            <h3>СВОЯ ПРОГРАММА</h3>
+            <p>Составляю план под твой уровень, темп и цель — без общего шаблона.</p>
+          </article>
+          <article class="benefit-card benefit-blue">
+            <h3>ЗАПИСЬ УРОКА</h3>
+            <p>Каждое занятие записывается: можно вернуться к объяснению и пересмотреть тему перед контрольной.</p>
+          </article>
+          <article class="benefit-card benefit-yellow">
+            <h3>ДЗ РАЗНЫХ ФОРМАТОВ</h3>
+            <p>Рабочие листы, интерактивы и задания в формате ОГЭ — чтобы теория сразу переходила в практику.</p>
+          </article>
+          <article class="benefit-card benefit-pink">
+            <h3>ВОПРОСЫ МЕЖДУ УРОКАМИ</h3>
+            <p>Если застрял(а) на домашнем задании, можно написать мне и разобрать вопрос, не дожидаясь встречи.</p>
+          </article>
+          <article class="benefit-card benefit-blue">
+            <h3>СВЯЗЬ С РОДИТЕЛЯМИ</h3>
+            <p>По желанию родителей делюсь тем, как проходит обучение: после занятия или в формате общей сводки.</p>
+          </article>
+        </div>
 
-        // Закрываем меню при клике вне его
-        document.addEventListener('click', function(event) {
-            const navbar = document.getElementById('navbar');
-            const menu = document.getElementById('navMenu');
-            const burger = document.getElementById('burgerBtn');
-            if (!navbar.contains(event.target)) {
-                menu.classList.remove('open');
-                burger.innerHTML = '<i class="fas fa-bars"></i>';
-            }
-        });
+        <div class="why-results">
+          <div class="why-results-copy">
+            <span class="why-kicker">МОЙ ПОДХОД</span>
+            <h2>ПОЧЕМУ<br>ПОЛУЧАЕТСЯ<br><em>РЕЗУЛЬТАТ</em></h2>
+            <p>Моя задача — не научить запоминать формулы, а помочь понять математику. Разбираем логику правил и теорем: откуда они появились, почему работают и как применять их осознанно.</p>
+          </div>
+          <ul class="why-results-list">
+            <li>Работаем не только со следствием, но и с причиной ошибок.</li>
+            <li>Учимся понимать математику, а не заучивать алгоритмы.</li>
+            <li>Отрабатываем задания до уверенного самостоятельного решения.</li>
+            <li>Регулярно отслеживаем прогресс и возвращаемся к сложным темам.</li>
+            <li>Создаю атмосферу, в которой не страшно ошибаться и задавать вопросы.</li>
+            <li>Объясняю сложные термины на понятных примерах из жизни.</li>
+            <li>Разговариваю с подростками на одном языке — спокойно и с уважением.</li>
+          </ul>
+        </div>
 
-        // ===== АДМИН =====
-        function checkAdminStatus() {
-            const saved = localStorage.getItem('polina_admin');
-            if (saved === 'true') {
-                isAdmin = true;
-                document.getElementById('adminStatus').style.display = 'inline';
-                document.getElementById('adminLoginBtn').style.display = 'none';
-                document.getElementById('adminLogoutBtn').style.display = 'inline-flex';
-                document.getElementById('createTestBtn').classList.add('show');
-            } else {
-                isAdmin = false;
-                document.getElementById('adminStatus').style.display = 'none';
-                document.getElementById('adminLoginBtn').style.display = 'inline-flex';
-                document.getElementById('adminLogoutBtn').style.display = 'none';
-                document.getElementById('createTestBtn').classList.remove('show');
-            }
-        }
+        <div class="oge-results">
+          <div class="results-heading">
+            <div>
+              <span class="results-kicker">МОИ УЧЕНИКИ · ОГЭ</span>
+              <h2>РЕЗУЛЬТАТЫ <span>ПО ГОДАМ</span></h2>
+              <p>Оценки за ОГЭ — все результаты без исключения.</p>
+            </div>
+            <div class="results-heart" aria-hidden="true">♡</div>
+          </div>
 
-        function showLoginModal() {
-            document.getElementById('loginModal').classList.add('show');
-            document.getElementById('passwordInput').value = '';
-            document.getElementById('loginError').classList.remove('show');
-            setTimeout(() => document.getElementById('passwordInput').focus(), 100);
-        }
+          <div class="results-years">
+            <article class="year-card">
+              <div class="year-top"><h3>2025</h3><span>4 ученика</span></div>
+              <div class="grade-row" aria-label="Оценки: 3, 4, 4, 5">
+                <span class="grade grade-three">3</span>
+                <span class="grade grade-four">4</span>
+                <span class="grade grade-four">4</span>
+                <span class="grade grade-five">5</span>
+              </div>
+              <p>Каждый результат — часть большого пути.</p>
+            </article>
+            <article class="year-card">
+              <div class="year-top"><h3>2026</h3><span>7 учеников</span></div>
+              <div class="grade-row" aria-label="Оценки: 4, 4, 5, 4, 4, 5, 5">
+                <span class="grade grade-four">4</span>
+                <span class="grade grade-four">4</span>
+                <span class="grade grade-five">5</span>
+                <span class="grade grade-four">4</span>
+                <span class="grade grade-four">4</span>
+                <span class="grade grade-five">5</span>
+                <span class="grade grade-five">5</span>
+              </div>
+              <p>Семь выпускников — семь личных историй и целей.</p>
+            </article>
+            <article class="year-card year-card-next">
+              <div class="year-top"><h3>2027</h3><span>впереди</span></div>
+              <div class="year-wait">ЖДЁМ ПРЕКРАСНЫЙ<br>ВЫПУСК <span>✦</span></div>
+              <p>Продолжаем готовиться и двигаться к своим целям.</p>
+            </article>
+          </div>
 
-        function closeLoginModal() {
-            document.getElementById('loginModal').classList.remove('show');
-        }
+          <div class="middle-school-result">
+            <div class="middle-heart">♥</div>
+            <div>
+              <h3>И, конечно, не забываем про 5–8 классы</h3>
+              <p>Отдельно радуюсь ребятам, которые стали увереннее, закрыли пробелы и заметно повысили свою успеваемость. Это тоже важные победы — и они заслуживают большого сердечка.</p>
+            </div>
+          </div>
 
-        function checkPassword() {
-            const input = document.getElementById('passwordInput');
-            if (input.value === ADMIN_PASSWORD) {
-                isAdmin = true;
-                localStorage.setItem('polina_admin', 'true');
-                closeLoginModal();
-                checkAdminStatus();
-            } else {
-                document.getElementById('loginError').classList.add('show');
-                input.value = '';
-                input.focus();
-            }
-        }
+          <blockquote class="results-note">У всех был разный старт и своя цель. Результат зависит не только от занятий, но и от работы самого ученика. Поэтому я показываю все оценки: тройка и четвёрка — тоже хороший результат <span>❤️</span></blockquote>
+        </div>
+      </div>
+    </section>
 
-        function logoutAdmin() {
-            if (confirm('Выйти из режима администратора?')) {
-                isAdmin = false;
-                localStorage.removeItem('polina_admin');
-                checkAdminStatus();
-            }
-        }
+    <section class="section section-reviews" id="reviews"><span class="math-watermark formula-reviews" aria-hidden="true">∑ xᵢ</span>
+      <div class="section-shell">
+        <div class="section-kicker">05 / ГОВОРЯТ УЧЕНИКИ И РОДИТЕЛИ</div>
+        <div class="section-heading">
+          <h2>НЕ ТОЛЬКО ОЦЕНКИ.<br><span>ЕЩЁ И ВПЕЧАТЛЕНИЯ.</span></h2>
+          <p>Самое ценное — видеть, как вместе с пониманием математики появляется уверенность в себе.</p>
+        </div>
 
-        document.getElementById('loginModal').addEventListener('click', function(e) {
-            if (e.target === this) closeLoginModal();
-        });
+        <div class="reviews-slider" data-reviews-slider aria-roledescription="карусель">
+          <div class="reviews-viewport">
+            <article class="review-slide is-active" data-review-slide aria-hidden="false">
+              <div class="review-quote review-quote-one">
+                <span class="review-pin">✦</span><div class="review-stars">★★★★★</div>
+                <blockquote>«Люблю наши с Вами занятия, мне они нравятся.»</blockquote>
+                <p>Особенно приятно, что математика и геометрия стали нравиться больше.</p>
+                <span class="review-sign">— Ученица 8 класса</span>
+              </div>
+              <figure class="review-proof"><img src="images/review-01.webp" alt="Скриншот отзыва ученицы 8 класса"></figure>
+            </article>
 
-        window.addEventListener('DOMContentLoaded', function() {
-            checkAdminStatus();
-        });
-    </script>
+            <article class="review-slide" data-review-slide aria-hidden="true">
+              <div class="review-quote review-quote-two">
+                <span class="review-pin">✦</span><div class="review-stars">★★★★★</div>
+                <blockquote>«Полина объясняла материал, и я начинала всё понимать, и оценки стали лучше.»</blockquote>
+                <span class="review-sign">— Ученица 8 класса</span>
+              </div>
+              <figure class="review-proof"><img src="images/review-02.webp" alt="Скриншот отзыва ученицы 8 класса об улучшении понимания математики"></figure>
+            </article>
 
+            <article class="review-slide" data-review-slide aria-hidden="true">
+              <div class="review-quote review-quote-three">
+                <span class="review-pin">✦</span><div class="review-stars">★★★★★</div>
+                <blockquote>«Диана сдала ОГЭ на 4. Пришла осенью, не умея считать дроби. Мы во всём разобрались, и она получила заветную четвёрку!»</blockquote>
+                <span class="review-sign">— Ученица 9 класса · ОГЭ</span>
+              </div>
+              <figure class="review-proof"><img src="images/review-03.webp" alt="Скриншот переписки после результата ОГЭ"></figure>
+            </article>
+
+            <article class="review-slide" data-review-slide aria-hidden="true">
+              <div class="review-quote review-quote-four">
+                <span class="review-pin">✦</span><div class="review-stars">★★★★★</div>
+                <blockquote>«Вы прекрасный учитель, прекрасный наставник, прекрасный и светлый человек!»</blockquote>
+                <p>Спасибо за поддержку, знания и веру на протяжении всего пути.</p>
+                <span class="review-sign">— Ученица 9 класса · ОГЭ</span>
+              </div>
+              <figure class="review-proof"><img src="images/review-04.webp" alt="Скриншот благодарственного сообщения ученицы 9 класса"></figure>
+            </article>
+
+            <article class="review-slide" data-review-slide aria-hidden="true">
+              <div class="review-quote review-quote-five">
+                <span class="review-pin">✦</span><div class="review-stars">★★★★★</div>
+                <blockquote>«Очень хороший репетитор, огромное спасибо, профессионал своего дела.»</blockquote>
+                <p>Родитель отдельно отметил бережный подход и интересную подачу материала.</p>
+                <span class="review-sign">— Папа ученика 6 класса</span>
+              </div>
+              <figure class="review-proof"><img src="images/review-05.webp" alt="Отзыв папы ученика 6 класса"></figure>
+            </article>
+
+            <article class="review-slide" data-review-slide aria-hidden="true">
+              <div class="review-quote review-quote-six">
+                <span class="review-pin">✦</span><div class="review-stars">★★★★★</div>
+                <blockquote>«Однозначно всем рекомендую!»</blockquote>
+                <p>Мама ученицы отметила заметное улучшение знаний и то, что удалось быстро найти общий язык.</p>
+                <span class="review-sign">— Мама ученицы 6 класса<br><small>(занимались до 9 класса)</small></span>
+              </div>
+              <figure class="review-proof"><img src="images/review-06.webp" alt="Отзыв мамы ученицы, занимавшейся с 6 по 9 класс"></figure>
+            </article>
+
+            <article class="review-slide" data-review-slide aria-hidden="true">
+              <div class="review-quote review-quote-seven">
+                <span class="review-pin">✦</span><div class="review-stars">★★★★★</div>
+                <blockquote>«Помогла разобраться в теме и найти ответы на все интересующие вопросы.»</blockquote>
+                <span class="review-sign">— Студентка 1 курса вуза</span>
+              </div>
+              <figure class="review-proof"><img src="images/review-07.webp" alt="Отзыв студентки первого курса вуза"></figure>
+            </article>
+          </div>
+
+          <div class="reviews-controls">
+            <button class="reviews-arrow" type="button" data-review-prev aria-label="Предыдущий отзыв">←</button>
+            <div class="reviews-dots" role="group" aria-label="Выбрать отзыв">
+              <button class="reviews-dot is-active" type="button" data-review-dot="0" aria-label="Отзыв 1" aria-current="true"></button>
+              <button class="reviews-dot" type="button" data-review-dot="1" aria-label="Отзыв 2"></button>
+              <button class="reviews-dot" type="button" data-review-dot="2" aria-label="Отзыв 3"></button>
+              <button class="reviews-dot" type="button" data-review-dot="3" aria-label="Отзыв 4"></button>
+              <button class="reviews-dot" type="button" data-review-dot="4" aria-label="Отзыв 5"></button>
+              <button class="reviews-dot" type="button" data-review-dot="5" aria-label="Отзыв 6"></button>
+              <button class="reviews-dot" type="button" data-review-dot="6" aria-label="Отзыв 7"></button>
+            </div>
+            <span class="reviews-counter"><b data-review-current>01</b> / 07</span>
+            <button class="reviews-arrow" type="button" data-review-next aria-label="Следующий отзыв">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-prices section-shell" id="prices"><span class="math-watermark formula-prices" aria-hidden="true">P = a + b</span>
+      <div class="section-kicker">06 / ВЫБИРАЕМ ФОРМАТ</div>
+      <div class="section-heading price-heading">
+        <h2>ПОНЯТНЫЕ УСЛОВИЯ.<br><span>ПРОЗРАЧНЫЕ ЦЕНЫ.</span></h2>
+        <p class="lesson-duration">одно занятие — <strong>60 минут</strong></p>
+      </div>
+      <div class="section-ribbon ribbon-prices" aria-label="Твой темп, твоя цель, твой формат занятий">
+        <div class="section-ribbon-track">
+          <span>ТВОЙ ТЕМП</span><i>♡</i><span>ТВОЯ ЦЕЛЬ</span><i>♡</i><span>ТВОЙ ФОРМАТ ЗАНЯТИЙ</span><i>♡</i>
+          <span>ТВОЙ ТЕМП</span><i>♡</i><span>ТВОЯ ЦЕЛЬ</span><i>♡</i><span>ТВОЙ ФОРМАТ ЗАНЯТИЙ</span><i>♡</i>
+        </div>
+      </div>
+      <div class="price-grid">
+        <article class="price-card price-featured">
+          <span class="price-label">01 / PERSONAL</span>
+          <h3>ИНДИВИДУАЛЬНО</h3>
+          <p class="price-subtitle">Когда нужен максимум внимания и свой темп.</p>
+          <ul class="price-features">
+            <li>Всё внимание — только одному ученику.</li>
+            <li>Индивидуальный маршрут обучения.</li>
+            <li>Работаем именно над тем, что пока непонятно.</li>
+            <li>Максимальный фокус на цели ученика.</li>
+          </ul>
+          <div class="price-note">Есть система абонементов</div>
+          <div class="price-value">1 500 ₽ <small>/ занятие</small></div>
+          <a href="https://vk.me/polina.sviderskaya" class="button button-outline" target="_blank" rel="noopener">Выбрать формат ↗</a>
+        </article>
+
+        <article class="price-card">
+          <span class="price-label">02 / TEAM</span>
+          <span class="popular-sticker">УЧИМСЯ ВМЕСТЕ</span>
+          <h3>В ПАРЕ</h3>
+          <p class="price-subtitle">Когда учиться вместе легче и интереснее.</p>
+          <ul class="price-features">
+            <li>Учимся вместе и поддерживаем друг друга.</li>
+            <li>Обсуждаем решения и учимся рассуждать.</li>
+            <li>Больше вовлечённости благодаря общению.</li>
+            <li>Комфортная атмосфера без страха ошибиться.</li>
+          </ul>
+          <div class="price-note">Можно заниматься с подругой или другом</div>
+          <div class="price-value">1 200 ₽ <small>/ занятие</small></div>
+          <a href="https://vk.me/polina.sviderskaya" class="button button-red" target="_blank" rel="noopener">Найти пару ↗</a>
+        </article>
+
+        <article class="price-card">
+          <span class="price-label">03 / TEAM</span>
+          <h3>В ГРУППЕ</h3>
+          <p class="price-subtitle">Когда команда мотивирует двигаться вперёд.</p>
+          <ul class="price-features">
+            <li>Каждому хватает внимания преподавателя.</li>
+            <li>Командная мотивация помогает не сдаваться.</li>
+            <li>Учимся объяснять решения и слышать других.</li>
+            <li>Больше практики, обсуждений и интерактива.</li>
+          </ul>
+          <div class="price-note">В группе 3–4 человека, не больше</div>
+          <div class="price-value">1 000 ₽ <small>/ занятие</small></div>
+          <a href="https://vk.me/polina.sviderskaya" class="button button-outline" target="_blank" rel="noopener">Узнать о группе ↗</a>
+        </article>
+      </div>
+      <div class="price-bottom-cta">
+        <p>Не знаешь, какой формат подойдёт? Познакомимся, обсудим цели и подберём комфортный вариант.</p>
+        <a href="https://vk.me/polina.sviderskaya" class="button button-red button-large" target="_blank" rel="noopener">ЗАПИСАТЬСЯ НА БЕСПЛАТНОЕ ПЕРВОЕ ЗАНЯТИЕ-ЗНАКОМСТВО <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="section section-faq" id="faq"><span class="math-watermark formula-faq" aria-hidden="true">D = b² − 4ac</span>
+      <div class="section-shell faq-layout">
+        <div><div class="section-kicker">07 / НЕСТРАШНЫЕ ВОПРОСЫ</div><h2>ЕСТЬ<br><span>ВОПРОСЫ?</span></h2><p>Собрала ответы на то, что обычно хочется узнать перед первым занятием.</p><a class="button button-red" href="https://vk.me/polina.sviderskaya" target="_blank" rel="noopener">Задать свой вопрос ↗</a></div>
+        <div class="faq-list">
+          <details><summary>Для каких классов проходят занятия?<span>＋</span></summary><p>Занятия рассчитаны на учеников 5–9 классов. Подбираем программу под текущие знания и цели.</p></details>
+          <details><summary>Можно ли заниматься, если есть большие пробелы?<span>＋</span></summary><p>Да. Начинаем с определения уровня, затем постепенно закрываем пробелы и двигаемся дальше.</p></details>
+          <details><summary>Как проходит онлайн-занятие?<span>＋</span></summary><p>Используем видеосвязь, онлайн-доску и подготовленные материалы. Конкретные инструменты уточним в описании формата.</p></details>
+          <details><summary>Что нужно для первого урока?<span>＋</span></summary><p>Компьютер или планшет, стабильный интернет, тетрадь и ручка. Перед занятием я помогу подготовиться.</p></details>
+          <details><summary>Есть ли пробное занятие?<span>＋</span></summary><p>Да, можно договориться о знакомстве и определить подходящий формат обучения.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta section-shell"><span class="math-watermark formula-final" aria-hidden="true">f(x) → результат</span>
+      <span class="final-scribble">твой успех начинается здесь!</span>
+      <h2>ДАВАЙ ПОДРУЖИМСЯ<br>С МАТЕМАТИКОЙ?</h2>
+      <p>Первый шаг — просто написать мне.</p>
+      <a class="button button-red button-large" href="https://vk.me/polina.sviderskaya" target="_blank" rel="noopener">Бесплатное занятие <span>↗</span></a>
+    </section>
+
+    <section class="social-contact section-shell" aria-label="Контакты и социальные сети"><span class="math-watermark formula-contact" aria-hidden="true">∞ + ∞</span>
+      <div class="social-contact-heading">
+        <span class="section-kicker">ОСТАЁМСЯ НА СВЯЗИ</span>
+        <h2>СВЯЗЬ СО МНОЙ</h2>
+        <p>Буду рада ответить на ваши вопросы! ♡</p>
+        <p class="social-contact-invite">Запишитесь на бесплатное занятие удобным для вас способом.</p>
+      </div>
+      <div class="social-contact-grid">
+        <a class="social-contact-card" href="https://vk.ru/polina.sviderskaya" target="_blank" rel="noopener" aria-label="ВКонтакте, Полина Свидерская">
+          <span class="social-icon social-vk" aria-hidden="true">ᴠκ</span>
+          <span class="social-copy"><small>ВКОНТАКТЕ</small><strong>@polina.sviderskaya</strong></span>
+          <span class="social-arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="social-contact-card" href="https://t.me/psmathem" target="_blank" rel="noopener" aria-label="Telegram, Полина">
+          <span class="social-icon social-telegram" aria-hidden="true">➤</span>
+          <span class="social-copy"><small>TELEGRAM</small><strong>@psmathem</strong></span>
+          <span class="social-arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="social-contact-card" href="https://ru.pinterest.com/PolliSviderskaya/" target="_blank" rel="noopener" aria-label="Pinterest, PolliSviderskaya">
+          <span class="social-icon social-pinterest" aria-hidden="true">P</span>
+          <span class="social-copy"><small>PINTEREST</small><strong>@PolliSviderskaya</strong></span>
+          <span class="social-arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="social-contact-card social-email" href="mailto:polina.sviderskaya05@gmail.com" aria-label="Написать на электронную почту">
+          <span class="social-icon social-mail" aria-hidden="true">✉</span>
+          <span class="social-copy"><small>EMAIL</small><strong>polina.sviderskaya05@gmail.com</strong></span>
+          <span class="social-arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+      <div class="social-contact-note">
+        <span aria-hidden="true">◷</span>
+        <p>Обычно отвечаю в течение нескольких часов.<br>Пишите, если есть вопросы по математике, хотите записаться на занятие или просто поздороваться ♡</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer section-shell" id="contacts">
+    <a class="brand" href="#top" aria-label="Математика с Полиной"><span class="brand-avatar"><img src="images/polina-brand-avatar.webp" alt=""></span><span class="brand-text">Математика с <b>Полиной</b></span></a>
+    <p>Математика 5–9 классы · Подготовка к ОГЭ</p>
+    <div class="footer-links"><a href="https://vk.ru/polina.sviderskaya" target="_blank" rel="noopener">ВКонтакте</a><a href="https://t.me/psmathem" target="_blank" rel="noopener">Telegram</a><a href="#top">Наверх ↑</a></div>
+    <small>© Полина. Все права защищены.</small>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

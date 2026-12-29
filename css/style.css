@@ -89,7 +89,7 @@ p,li,.main-nav a,.header-cta,.button,.text-link,.faq-list summary,
 }
 .side-note{background:#f8dce5;border:1px solid #efc0cf}
 .side-note:after{
-  content:"✳  •  ✧";
+  content:"✳︎  •  ✧";
   position:absolute;
   right:9px;
   bottom:-22px;
@@ -116,7 +116,7 @@ p,li,.main-nav a,.header-cta,.button,.text-link,.faq-list summary,
 .section-materials:before{left:2%;top:17%;width:58px;height:58px}
 .section-prices:before{right:3%;top:10%;width:62px;height:62px}
 .section-about:after,.section-materials:after,.section-reviews:after{
-  content:"✳";
+  content:"✳︎";
   position:absolute;
   pointer-events:none;
   color:var(--pink-deep);
@@ -231,7 +231,7 @@ p,li,.main-nav a,.header-cta,.button,.text-link,.faq-list summary,
   transform:rotate(-2deg);
 }
 .section-kicker:after{
-  content:"  ✳";
+  content:"  ✳︎";
   color:var(--pink-deep);
   font-size:14px;
 }
@@ -1617,4 +1617,53 @@ body{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){
   .section-ribbon-track{animation:sectionRibbonMove 32s linear infinite}
+}
+
+
+/* === Mobile refinement: preserve desktop layout, improve phone composition === */
+@media (max-width:700px){
+  /* Keep the handwritten learning note clear of the face in the hero photo. */
+  .hero-portrait{width:min(330px,88%);}
+  .side-note{
+    right:-22px; top:auto; bottom:16%; width:142px; box-sizing:border-box;
+    padding:10px 12px; gap:3px; font-size:15px; line-height:1.12;
+    transform:rotate(5deg); z-index:4;
+  }
+  .side-note b{font-size:15px; line-height:1.12; margin-top:3px}
+
+  /* Steps and lesson examples form two clear vertical lists. */
+  .how-it-works{padding:32px 18px 24px}
+  .how-content{grid-template-columns:minmax(0,1fr);gap:22px}
+  .steps{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  .step{grid-template-columns:38px minmax(0,1fr);gap:11px}
+  .lesson-examples{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:5px 8px 14px;transform:none;margin:0}
+  .lesson-example{width:min(100%,390px);justify-self:center;box-sizing:border-box}
+  .lesson-example-one,.lesson-example-two{margin:0;transform:rotate(-.5deg)}
+  .lesson-example-two{transform:rotate(.5deg)}
+  .lesson-example img{height:auto;max-height:none;width:100%;object-fit:contain}
+  .lesson-example figcaption{font-size:16px}
+
+  /* Contacts stack one per row with comfortable tap targets. */
+  .social-contact-grid{grid-template-columns:minmax(0,1fr);gap:11px;width:100%}
+  .social-contact-card,.social-contact-card:is(:first-child,:nth-child(2)){
+    min-height:76px; padding:12px 15px; gap:12px; align-items:center;
+    flex-wrap:nowrap;
+  }
+  .social-icon{flex:0 0 40px;width:40px;height:40px}
+  .social-copy{flex:1 1 auto;min-width:0}
+  .social-copy small{font-size:9px}
+  .social-copy strong,.social-contact-card:is(:first-child,:nth-child(2)) .social-copy strong{font-size:13px;overflow-wrap:anywhere}
+  .social-arrow{flex:0 0 auto;margin-left:auto;font-size:22px}
+  .social-email{grid-column:auto;min-height:76px}
+
+  /* Vector-like CSS arrows: no emoji/font sticker background on mobile. */
+  .arrow-icon{
+    display:inline-block; width:12px; height:12px; margin-left:9px;
+    border-top:2px solid currentColor; border-right:2px solid currentColor;
+    transform:rotate(45deg) scale(.82); vertical-align:middle;
+    font-size:0; line-height:0; background:transparent;
+  }
+  .button .arrow-icon,.header-cta .arrow-icon{color:inherit}
+  .tool-arrow-icon{position:relative;font-size:0}
+  .tool-arrow-icon:before{content:"";width:11px;height:11px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);display:block}
 }
